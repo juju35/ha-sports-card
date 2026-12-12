@@ -152,6 +152,34 @@ test("translations: every language has every English key", () => {
   assert.equal(Object.keys(sp.ST_I18N).length, 22);
 });
 
+test("the editor sets its schema and labels again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const tables = [sp.ST_I18N, sp.RC_I18N];
+  const saved = tables.map((t) => ({ ...t.fr }));
+  for (const t of tables) for (const k of Object.keys(t.fr)) t.fr[k] = t.en[k];
+  try {
+    const ed = new (sp.customElements.get("sports-card-editor"))();
+    const config = { type: "custom:sports-card", ...TEAM, language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed.children[0];
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "show_title" }), sp.RC_I18N.en.ed_show_title);
+    tables.forEach((t, i) => {
+      Object.assign(t.fr, saved[i]);
+    });
+    // The redraw the translations loader asks for once the file is in: the same config object.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "show_title" }), saved[1].ed_show_title);
+  } finally {
+    tables.forEach((t, i) => {
+      Object.assign(t.fr, saved[i]);
+    });
+  }
+});
+
 test("the editor writes only what differs from the defaults", () => {
   const ed = new (sp.customElements.get("sports-card-editor"))();
   ed.setConfig({ type: "custom:sports-card" });
