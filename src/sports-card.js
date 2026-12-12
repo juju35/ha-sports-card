@@ -356,10 +356,10 @@ class SportsCard extends RcCard {
     .tt .title { flex: none; }
     .subt { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     :host([hide-title]) .head .tt { visibility: hidden; }
-    .box { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; border-radius: 12px; padding: 12px 14px;
+    .box { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; border-radius: 10px; padding: 12px 14px;
            background: var(--secondary-background-color, rgba(127,127,127,.08)); color: var(--primary-text-color); }
     .none { font-size: 13px; color: var(--secondary-text-color); }
-    .sb { all: unset; display: block; box-sizing: border-box; width: 100%; margin-top: 10px; border-radius: 12px; padding: 12px 14px; cursor: pointer;
+    .sb { all: unset; display: block; box-sizing: border-box; width: 100%; margin-top: 10px; border-radius: 10px; padding: 12px 14px; cursor: pointer;
           background: var(--secondary-background-color, rgba(127,127,127,.08)); color: var(--primary-text-color); }
     .sb:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .sbh { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--secondary-text-color); }
@@ -379,14 +379,16 @@ class SportsCard extends RcCard {
     .bar span { display: block; height: 100%; border-radius: 3px; background: #1098ad; }
     .pb { margin-top: 8px; font-size: 12px; color: var(--secondary-text-color); }
     .lp { margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--primary-text-color); overflow-wrap: anywhere; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .tab { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 8px;
-           border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--primary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.1)); }
-    .tab.on { background: color-mix(in srgb, #1098ad 18%, transparent); color: color-mix(in srgb, #1098ad 55%, var(--primary-text-color, #212121)); }
+    /* The teams' tabs: grey text without an outline, the active one underlined in the accent (no filled pill). */
+    .tabs { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 10px; }
+    .tab { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px;
+           border-bottom: 2px solid transparent; font-size: 13px; font-weight: 500; color: var(--secondary-text-color); background: transparent; }
+    .tab:hover { color: var(--primary-text-color); }
+    .tab.on { color: var(--primary-text-color); border-bottom-color: #1098ad; }
     .tab:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .tab .ld { width: 7px; height: 7px; border-radius: 50%; background: #e03131; }
     .xs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    .xt { min-width: 0; border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 4px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
+    .xt { min-width: 0; border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 4px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
     .xl { font-size: 12px; color: var(--secondary-text-color); }
     .xv { font-size: 14px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
     .rc { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: var(--secondary-text-color); }
