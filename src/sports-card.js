@@ -507,6 +507,11 @@ class SportsMiniCard extends rcMini(SportsCard, "sports-mini-card", "") {
     // The chip opens the game; with no team it is text alone, never a button that does nothing.
     const chip = m.g ? `<button class="r" data-id="${rcEsc(m.g.id)}" title="${rcEsc(sub)}"><span>${rcEsc(sub)}</span></button>` : `<span class="r" title="${rcEsc(sub)}"><span>${rcEsc(sub)}</span></span>`;
     const chips = sub ? `<div class="rs">${chip}</div>` : "";
+    // `illustration: false`: the plain mini card, like the full card's plain header.
+    if (this._config.illustration === false) {
+      this._paintMini({ level: m.level, icon: ST_ICONS[m.g?.sport || "other"], status: m.none ? "" : status, chips: sub ? chip : "", cls: this._dark() ? " dk" : "", title: this._title(m) });
+      return;
+    }
     const g = m.g;
     const scored = g && g.team.score != null && ["live", "won", "lost", "draw"].includes(m.level);
     const board = g && ["live", "pre", "won", "lost", "draw"].includes(m.level) ? `<div class="msb">${stCrest(g.team, 24)}${scored ? `<span>${rcEsc(this._score(g))}</span>` : `<span class="vs">${rcEsc(this._t("vs"))}</span>`}${stCrest(g.opp, 24)}</div>` : "";
