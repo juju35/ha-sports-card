@@ -134,6 +134,24 @@ test("mini card: the state, the game as a chip, the scoreboard over the stadium,
   assert.match(card.shadowRoot.innerHTML, /class="box sb"/);
 });
 
+test("mini card: illustration false is plain collapsed and zoomed, true or omitted keeps the banner", async () => {
+  for (const extra of [{}, { illustration: true }]) {
+    const c = await make("sports-mini-card", { ...TEAM, ...extra });
+    assert.match(c.shadowRoot.innerHTML, /class="banner/, JSON.stringify(extra));
+  }
+  const card = await make("sports-mini-card", { ...TEAM, ...{ illustration: false } });
+  const html = card.shadowRoot.innerHTML;
+  assert.doesNotMatch(html, /class="banner/, "no banner collapsed");
+  assert.match(html, /<div class="mini">/);
+  assert.match(html, /<div class="title">Harbor City FC<\/div>/, "the banner's title");
+  assert.match(html, /<span class="st" title="Live · 67&#39;">/);
+  card._zoomed = true;
+  card._sig = null;
+  card._render();
+  assert.doesNotMatch(card.shadowRoot.innerHTML, /class="banner/, "no banner zoomed");
+  assert.match(card.shadowRoot.innerHTML, /class="box sb"/);
+});
+
 test("crests: the integration's logo when given, else a shield in the team's colours", () => {
   const logo = make("sports-card", TEAM, makeHass({ extra: { "sensor.harbor_city": st("sensor.harbor_city", "PRE", { team_abbr: "AAA", team_name: "A", team_logo: "https://example.com/a.png", opponent_abbr: "BBB", opponent_name: "B" }) } }));
   assert.match(logo.shadowRoot.innerHTML, /<img class="crest" src="https:\/\/example\.com\/a\.png"/);
