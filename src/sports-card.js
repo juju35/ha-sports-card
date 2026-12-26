@@ -516,8 +516,7 @@ class SportsMiniCard extends rcMini(SportsCard, "sports-mini-card", "") {
     const scored = g && g.team.score != null && ["live", "won", "lost", "draw"].includes(m.level);
     const board = g && ["live", "pre", "won", "lost", "draw"].includes(m.level) ? `<div class="msb">${stCrest(g.team, 24)}${scored ? `<span>${rcEsc(this._score(g))}</span>` : `<span class="vs">${rcEsc(this._t("vs"))}</span>`}${stCrest(g.opp, 24)}</div>` : "";
     const c = this._config;
-    this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
-      <ha-card class="lvl-${m.level} bn${this._dark() ? " dk" : ""}">${this._banner(m, chips, m.none ? "" : status, board)}</ha-card>`;
+    this._fill(`lvl-${m.level} bn${this._dark() ? " dk" : ""}`, this._banner(m, chips, m.none ? "" : status, board));
     const root = this.shadowRoot;
     if (c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path);
     for (const el of root.querySelectorAll(".r[data-id]")) el.addEventListener("click", () => rcMoreInfo(this, el.dataset.id));
