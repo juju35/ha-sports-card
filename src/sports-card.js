@@ -346,9 +346,9 @@ class SportsCard extends RcCard {
   }
 
   _bindAfter(root) {
-    root.querySelector(".sb")?.addEventListener("click", () => rcMoreInfo(this, this._items.g.id));
+    rcOn(root.querySelector(".sb"), "click", () => rcMoreInfo(this, this._items.g.id));
     for (const b of root.querySelectorAll(".tab") || [])
-      b.addEventListener("click", (ev) => {
+      rcOn(b, "click", (ev) => {
         ev.stopPropagation();
         this._tab = Number(b.dataset.tab);
         this._sig = null;
@@ -530,7 +530,7 @@ class SportsMiniCard extends rcMini(SportsCard, "sports-mini-card", "") {
     this._fill(`lvl-${m.level} bn${this._dark() ? " dk" : ""}`, this._banner(m, chips, m.none ? "" : status, board));
     const root = this.shadowRoot;
     if (c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path);
-    for (const el of root.querySelectorAll(".r[data-id]")) el.addEventListener("click", () => rcMoreInfo(this, el.dataset.id));
+    for (const el of root.querySelectorAll(".r[data-id]")) rcOn(el, "click", () => rcMoreInfo(this, el.dataset.id));
     this._fitPill();
   }
 }
